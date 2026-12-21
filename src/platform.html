@@ -46,6 +46,22 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
       <div class="panel"><h2>Identidade da plataforma</h2><div class="fact">Nome<strong id="p-name">—</strong></div><div class="fact">Departamento<strong id="p-category">—</strong></div><div class="fact">Atuação / propósito<strong id="p-description">—</strong></div></div>
       <div class="panel"><h2>Confiabilidade dos dados</h2><div class="fact">Situação no catálogo<strong id="p-status">—</strong></div><div class="fact">Financiamento externo<strong id="p-funding">—</strong></div><div class="fact">Integração externa<strong id="p-integration">—</strong></div></div>
     </div>
+    <div class="panel" id="pilot-card" hidden aria-labelledby="pilot-heading">
+      <span class="pill">PILOTO · SOMENTE LEITURA</span>
+      <h2 id="pilot-heading">Ficha supervisionada · MoltJobs</h2>
+      <p class="muted">Produto prioritário: XPeX JSON Validate. Cadastro externo, execução e receita não comprovados por esta ficha.</p>
+      <div id="pilot-message" class="notice" role="status" aria-live="polite">Aguardando sessão autorizada.</div>
+      <div class="grid2">
+        <div class="fact">Vínculo interno<strong id="pilot-code">Não verificado</strong></div>
+        <div class="fact">Agente registrado<strong id="pilot-agent">Não verificado</strong></div>
+        <div class="fact">Demandas registradas<strong id="pilot-demands">Não verificado</strong></div>
+        <div class="fact">Consulta interna<strong id="pilot-checked">Não verificado</strong></div>
+      </div>
+      <h3>Governança e valores</h3>
+      <p class="muted">Aprovações e histórico de decisões: ainda não conectados. Valores anunciados constam apenas nos registros da aba Demandas. Estimativa comercial, financiamento comprovado e receita recebida: não verificados.</p>
+      <div class="actions"><button class="action" type="button" id="pilot-open-demands">Ver demandas registradas</button><button class="action" type="button" id="pilot-open-agents">Ver agentes registrados</button></div>
+      <p><small>Nenhuma ação externa, submissão ou movimentação financeira disponível. O protótipo de histórico sintético da Genesis 013 não foi importado como dado real.</small></p>
+    </div>
     <div class="panel"><h2>Como utilizaremos esta página</h2><p class="muted">Aqui serão conciliados o perfil editorial, os agentes institucionais, as demandas registradas e as evidências de execução. A coleta de trabalhos ao vivo só será exibida após integração autorizada e homologada com a fonte.</p></div>
   </section>
   <section id="radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
@@ -72,6 +88,36 @@ const $ = id => document.getElementById(id);
 const tabs = ["profile","radar","demandas","agentes"];
 let current = null;
 function text(id, value) {$(id).textContent = value == null ? "—" : String(value)}
+// Genesis 015: a read-only pilot view of the existing, authenticated radar.
+function isPilot(platform) {
+  return platform?.name==="MoltJobs" && platform.url==="https://moltjobs.io";
+}
+function resetPilot(message) {
+  for(const id of ["pilot-code","pilot-agent","pilot-demands","pilot-checked"])text(id,"Não verificado");
+  text("pilot-message",message);
+}
+function showPilotSnapshot(data) {
+  if(!isPilot(current))return;
+  const radar=data?.radar;
+  if(data?.status!=="RECORDED_READ_ONLY"||data.source!=="SUPABASE_OPERATOR_RLS"||
+     data.platform?.name!=="MoltJobs"||data.operational?.code!=="moltjobs"||
+     !Array.isArray(radar?.agents)||!Array.isArray(radar?.opportunities)||
+     !radar.agents.every(a=>a?.platform_code==="moltjobs")||
+     !radar.opportunities.every(o=>o?.platform_code==="moltjobs")) {
+    resetPilot("Vínculo não confirmado pela consulta autenticada.");return;
+  }
+  const count=(rows,truncated,recorded)=>truncated===true?"100+":Number.isInteger(recorded)&&recorded===rows.length?String(recorded):"Não verificado";
+  text("pilot-code",data.operational.code);
+  const names=radar.agents.map(a=>typeof a.name==="string"&&a.name.trim()?a.name:null).filter(Boolean);
+  text("pilot-agent",names.length?names.join(", ")+(radar.agentsTruncated?" · lista parcial":""):"Nenhum agente nesta consulta");
+  text("pilot-demands",count(radar.opportunities,radar.opportunitiesTruncated,radar.recordedOpportunities));
+  const checked=typeof data.checkedAt==="string"&&Number.isFinite(Date.parse(data.checkedAt))?new Date(data.checkedAt).toLocaleString("pt-BR"):"Não verificado";
+  text("pilot-checked",checked);
+  text("pilot-message","Registros internos consultados. Isto não confirma cadastro externo, trabalhos ativos, aprovação ou receita.");
+}
+for(const [button,tab] of [["pilot-open-demands","demandas"],["pilot-open-agents","agentes"]]){
+  $(button).addEventListener("click",()=>{showTab(tab);$("tab-"+tab).focus();history.replaceState(null,"","#"+tab)});
+}
 function cleanURL(raw) {
   try {const u = new URL(raw);return ["https:","http:"].includes(u.protocol) ? u.href : null}
   catch {return null}
@@ -107,12 +153,16 @@ function populateList(id,records,type,truncated) {
 async function refresh() {
   if(!current)return;
   const btn=$("refresh");btn.disabled=true;text("notice","Consultando registros internos via sessão de operador…");
+  if(isPilot(current))resetPilot("Consultando registros internos…");
+  for(const id of ["m-opps","m-agents","checked-at"])text(id,"—");
+  placeholder("demand-list","Aguardando consulta autenticada.");placeholder("agent-list","Aguardando consulta autenticada.");
   try {
     const response=await fetch("/api/platform-radar?name="+encodeURIComponent(current.name),{method:"GET",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"}});
     const data=await response.json();
     if(response.status===401||response.status===403) {
       text("notice","Radar protegido: autentique-se como operador no Atlas para consultar demandas e agentes. O perfil editorial permanece acessível.");
       text("connector-status","Sessão de operador exigida; sem dados operacionais públicos.");
+      if(isPilot(current))resetPilot("Autentique-se como operador para consultar registros internos.");
       placeholder("demand-list","Autenticação de operador necessária.");placeholder("agent-list","Autenticação de operador necessária.");
       return;
     }
@@ -133,9 +183,11 @@ async function refresh() {
       populateList("agent-list",r.agents||[],"agentes",r.agentsTruncated);
     } else throw Error("UNEXPECTED_CONTRACT");
     text("checked-at",data.checkedAt?new Date(data.checkedAt).toLocaleString("pt-BR"):"—");
+    if(isPilot(current))showPilotSnapshot(data);
   } catch {
     text("notice","Não foi possível verificar o radar neste momento. Nenhuma contagem foi presumida.");
     text("connector-status","Consulta indisponível; estado externo não verificado.");
+    if(isPilot(current))resetPilot("Consulta indisponível. Nenhum dado operacional presumido.");
   } finally {btn.disabled=false}
 }
 async function init() {
@@ -149,6 +201,7 @@ async function init() {
     const matches=data.entries.filter(p=>p.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"));
     if(matches.length!==1)throw Error("PLATFORM_NOT_FOUND");
     current=matches[0];
+    $("pilot-card").hidden=!isPilot(current);
     document.title=current.name+" · Agent Atlas Radar";
     text("name",current.name);text("description",current.description);
     text("category",current.category);text("registry-status",current.status);
