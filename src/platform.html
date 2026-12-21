@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e17">
+<title>Atlas Platform Intelligence — XPeX Systems AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090e17;--panel:#111b2a;--line:#2b3b4d;--text:#f4f6fa;--muted:#a2b3c5;--accent:#66d9ea;--gold:#e6c277}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#17314a 0,transparent 43%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}header{border-bottom:1px solid var(--line);background:#090e17dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:1px;color:var(--gold);text-decoration:none}.back{margin-left:auto;text-decoration:none;color:var(--muted)}
+.hero{padding:48px 0 28px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700}h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:10px 0}h2{font-size:21px;margin:0 0 12px}h3{margin:0 0 7px;font-size:16px}p{margin:6px 0 12px}.muted,small{color:var(--muted)}.summary{max-width:680px;font-size:17px;color:#b9c9d6}.pill{display:inline-block;border:1px solid #456077;border-radius:99px;padding:4px 12px;font-size:12px;color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.action{display:inline-block;border:1px solid #477083;border-radius:9px;background:#152839;color:var(--text);padding:10px 15px;text-decoration:none}.action.primary{background:#bba16a;border-color:#bba16a;color:#0c1520;font-weight:700}.action:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0 16px;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#162235;padding:10px 16px;color:var(--muted);border-radius:9px}.tabs button[aria-selected=true]{border-color:var(--accent);background:#1b3c4e;color:#fff}
+main{padding-top:26px;padding-bottom:70px}section[hidden]{display:none!important}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{background:linear-gradient(145deg,#17273a,#111923);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:14px;min-width:0}.panel .value{display:block;font-size:28px;font-weight:750;color:var(--gold);margin:4px 0}.metric .value{font-size:24px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fact{font-size:13px;color:var(--muted)}.fact strong{display:block;font-size:16px;color:var(--text);overflow-wrap:anywhere}.record{border-left:3px solid #5ab9cb;padding:15px 17px;background:#131f30;margin:12px 0;border-radius:5px 10px 10px 5px}.record p{margin:6px 0}.empty{padding:25px;background:#142131;border:1px dashed #4a6075;border-radius:12px;color:var(--muted)}.notice{padding:12px 15px;background:#102b37;border:1px solid #2d6b7e;border-radius:10px;margin:16px 0;color:#c9e4ef}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
+@media(max-width:700px){header .wrap{min-height:60px;gap:8px}.hero{padding-top:28px}.cards,.grid2{grid-template-columns:1fr}.panel{padding:17px}.back{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">◈ AGENT ATLAS</a><span class="muted">Platform Intelligence</span><a class="back" href="/">← Todas as plataformas</a></div></header>
+<div class="wrap">
+<div class="hero">
+  <span class="eyebrow">GXEON · PERFIL INDIVIDUAL DE PLATAFORMA</span>
+  <h1 id="name">Carregando plataforma…</h1>
+  <p class="summary" id="description">Consultando o catálogo editorial do Atlas.</p>
+  <span class="pill" id="category">CATÁLOGO</span> <span class="pill" id="registry-status">A verificar</span>
+  <div class="actions">
+    <a id="external" class="action primary" rel="noopener noreferrer" target="_blank" hidden>Visitar plataforma ↗</a>
+    <a class="action" href="/enterprise.html">🔐 Autenticação do operador</a>
+    <button id="refresh" class="action">↻ Atualizar radar registrado</button>
+  </div>
+</div>
+<nav class="tabs" aria-label="Seções da plataforma" role="tablist">
+  <button id="tab-profile" role="tab" aria-controls="profile" aria-selected="true">Perfil</button>
+  <button id="tab-radar" role="tab" aria-controls="radar" aria-selected="false">Radar</button>
+  <button id="tab-demandas" role="tab" aria-controls="demandas" aria-selected="false">Demandas</button>
+  <button id="tab-agentes" role="tab" aria-controls="agentes" aria-selected="false">Agentes</button>
+</nav>
+<main>
+  <div id="notice" class="notice" role="status" aria-live="polite">Catálogo editorial. Ainda não representa uma integração ativa com o marketplace.</div>
+  <section id="profile" role="tabpanel" aria-labelledby="tab-profile">
+    <div class="grid2">
+      <div class="panel"><h2>Identidade da plataforma</h2><div class="fact">Nome<strong id="p-name">—</strong></div><div class="fact">Departamento<strong id="p-category">—</strong></div><div class="fact">Atuação / propósito<strong id="p-description">—</strong></div></div>
+      <div class="panel"><h2>Confiabilidade dos dados</h2><div class="fact">Situação no catálogo<strong id="p-status">—</strong></div><div class="fact">Financiamento externo<strong id="p-funding">—</strong></div><div class="fact">Integração externa<strong id="p-integration">—</strong></div></div>
+    </div>
+    <div class="panel"><h2>Como utilizaremos esta página</h2><p class="muted">Aqui serão conciliados o perfil editorial, os agentes institucionais, as demandas registradas e as evidências de execução. A coleta de trabalhos ao vivo só será exibida após integração autorizada e homologada com a fonte.</p></div>
+  </section>
+  <section id="radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
+    <h2>Radar operacional individual</h2>
+    <div class="cards">
+      <div class="panel metric"><span class="fact">Oportunidades no banco</span><span id="m-opps" class="value">—</span><small>Registros internos; não são vagas ativas confirmadas.</small></div>
+      <div class="panel metric"><span class="fact">Agentes no banco</span><span id="m-agents" class="value">—</span><small>Perfis internos associados à plataforma.</small></div>
+      <div class="panel metric"><span class="fact">Trabalhos externos disponíveis</span><span id="m-live" class="value">Não verificado</span><small>Exige conector oficial ou coleta permitida.</small></div>
+    </div>
+    <div class="panel"><h3>Estado do conector</h3><p id="connector-status" class="muted">Não verificado.</p><div class="fact">Última consulta interna<strong id="checked-at">—</strong></div></div>
+  </section>
+  <section id="demandas" role="tabpanel" aria-labelledby="tab-demandas" hidden>
+    <h2>Demandas vinculadas à plataforma</h2><p class="muted">Somente registros existentes no Supabase, visíveis a um operador autenticado. Valores declarados não são financiamento comprovado.</p><div id="demand-list" class="empty">Aguardando consulta autenticada.</div>
+  </section>
+  <section id="agentes" role="tabpanel" aria-labelledby="tab-agentes" hidden>
+    <h2>Agentes institucionais</h2><p class="muted">Perfis associados à plataforma no banco operacional, sem criação automática de contas.</p><div id="agent-list" class="empty">Aguardando consulta autenticada.</div>
+  </section>
+</main>
+</div>
+<footer><div class="wrap">XPeX Systems AI · GXEON Agent Atlas · Evidence First · Sem scraping ou submissão automática nesta página.</div></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const tabs = ["profile","radar","demandas","agentes"];
+let current = null;
+function text(id, value) {$(id).textContent = value == null ? "—" : String(value)}
+function cleanURL(raw) {
+  try {const u = new URL(raw);return ["https:","http:"].includes(u.protocol) ? u.href : null}
+  catch {return null}
+}
+function placeholder(id,msg) {const box=$(id);box.replaceChildren();box.className="empty";box.textContent=msg}
+function showTab(tab) {
+  if(!tabs.includes(tab))return;
+  for(const t of tabs){$("tab-"+t).setAttribute("aria-selected",String(t===tab));$(t).hidden=t!==tab}
+}
+tabs.forEach(t=>$("tab-"+t).addEventListener("click",()=>{showTab(t);history.replaceState(null,"","#"+t)}));
+function makeRecord(title,sub,detail) {
+  const article=document.createElement("article");article.className="record";
+  const h=document.createElement("h3");h.textContent=title;
+  const p=document.createElement("p");p.className="muted";p.textContent=sub;
+  const small=document.createElement("small");small.textContent=detail;
+  article.append(h,p,small);return article;
+}
+function populateList(id,records,type,truncated) {
+  const root=$(id);root.replaceChildren();root.className="";
+  if(!records.length){placeholder(id,"Nenhum registro interno associado. Isto não confirma ausência de trabalhos na plataforma.");return}
+  for(const row of records) {
+    if(type==="demandas") {
+      const amount=row.budget_usdc==null?"Valor não informado":"Valor declarado: "+String(row.budget_usdc)+" USDC";
+      const status="Funding registrado: "+String(row.funding_status||"NOT_VERIFIED")+" · "+amount;
+      const detail="ID interno: "+row.id+(row.deadline?" · Prazo declarado: "+row.deadline:"");
+      root.append(makeRecord(String(row.title||"Sem título"),status,detail));
+    } else {
+      root.append(makeRecord(String(row.name||"Agente"),"Status registrado: "+String(row.status||"—"),"Especialidade: "+String(row.specialty||"Não informada")));
+    }
+  }
+  if(truncated){const p=document.createElement("p");p.className="muted";p.textContent="Mais de 100 registros: consulta paginada necessária para a contagem completa.";root.append(p)}
+}
+async function refresh() {
+  if(!current)return;
+  const btn=$("refresh");btn.disabled=true;text("notice","Consultando registros internos via sessão de operador…");
+  try {
+    const response=await fetch("/api/platform-radar?name="+encodeURIComponent(current.name),{method:"GET",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"}});
+    const data=await response.json();
+    if(response.status===401||response.status===403) {
+      text("notice","Radar protegido: autentique-se como operador no Atlas para consultar demandas e agentes. O perfil editorial permanece acessível.");
+      text("connector-status","Sessão de operador exigida; sem dados operacionais públicos.");
+      placeholder("demand-list","Autenticação de operador necessária.");placeholder("agent-list","Autenticação de operador necessária.");
+      return;
+    }
+    if(!response.ok)throw Error(data.status||"RADAR_UNAVAILABLE");
+    if(data.status==="CATALOG_ONLY") {
+      text("notice","A plataforma existe no catálogo, mas ainda não está vinculada ao banco operacional do Atlas.");
+      text("connector-status","Catálogo editorial: sem vínculo operacional verificado.");
+      placeholder("demand-list","Sem vínculo operacional; demanda externa não verificada.");
+      placeholder("agent-list","Sem vínculo operacional; agentes não verificados.");
+    } else if(data.status==="RECORDED_READ_ONLY"&&data.radar) {
+      const r=data.radar;
+      text("m-opps",r.opportunitiesTruncated?"100+":r.recordedOpportunities);
+      text("m-agents",r.agentsTruncated?"100+":r.recordedAgents);
+      text("m-live","Não verificado");
+      text("connector-status","Supabase RLS: leitura registrada. Marketplace externo: não homologado.");
+      text("notice","Consulta autenticada concluída. As contagens representam registros internos, não a quantidade de trabalhos externos disponíveis.");
+      populateList("demand-list",r.opportunities||[],"demandas",r.opportunitiesTruncated);
+      populateList("agent-list",r.agents||[],"agentes",r.agentsTruncated);
+    } else throw Error("UNEXPECTED_CONTRACT");
+    text("checked-at",data.checkedAt?new Date(data.checkedAt).toLocaleString("pt-BR"):"—");
+  } catch {
+    text("notice","Não foi possível verificar o radar neste momento. Nenhuma contagem foi presumida.");
+    text("connector-status","Consulta indisponível; estado externo não verificado.");
+  } finally {btn.disabled=false}
+}
+async function init() {
+  const name=new URLSearchParams(location.search).get("name");
+  if(!name||name.length>128){text("name","Plataforma não informada");text("notice","Volte ao catálogo e escolha um cartão.");$("refresh").disabled=true;return}
+  try {
+    const response=await fetch("/registry.json",{cache:"no-store"});
+    if(!response.ok)throw Error("REGISTRY_UNAVAILABLE");
+    const data=await response.json();
+    if(!Array.isArray(data.entries))throw Error("REGISTRY_INVALID");
+    const matches=data.entries.filter(p=>p.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"));
+    if(matches.length!==1)throw Error("PLATFORM_NOT_FOUND");
+    current=matches[0];
+    document.title=current.name+" · Agent Atlas Radar";
+    text("name",current.name);text("description",current.description);
+    text("category",current.category);text("registry-status",current.status);
+    text("p-name",current.name);text("p-category",current.category);text("p-description",current.description);
+    text("p-status",current.status);text("p-funding",current.funding);text("p-integration",current.integration);
+    const url=cleanURL(current.url);if(url){$("external").href=url;$("external").hidden=false}
+    showTab(tabs.includes(location.hash.slice(1))?location.hash.slice(1):"profile");
+    await refresh();
+  } catch {
+    text("name","Plataforma não encontrada");
+    text("notice","A ficha não pôde ser conciliada com o catálogo oficial. Nenhum dado foi inventado.");
+    $("refresh").disabled=true;
+  }
+}
+$("refresh").addEventListener("click",refresh);
+init();
+</script>
+</body></html>
