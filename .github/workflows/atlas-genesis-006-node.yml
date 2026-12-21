@@ -1,0 +1,28 @@
+name: Atlas Genesis 006 isolated Node tests
+on:
+  push:
+    branches:
+      - feat/atlas-006-platform-pages-radar
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout reviewed branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Node runtime
+        run: node --version
+      - name: Run existing and Genesis 006 tests (mocked, no secrets)
+        run: node --test tests/*.test.cjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/api/agent.js
+          node --check src/api/gateway.js
+          node --check src/api/platform-radar.js
+          node --check src/api/session.js
+          node --check src/lib/operator-session.js
