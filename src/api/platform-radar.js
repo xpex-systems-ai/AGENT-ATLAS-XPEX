@@ -10,10 +10,15 @@ function findPlatform(name) {
   const matches = registry.entries.filter(x => x.name.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"));
   return matches.length === 1 ? matches[0] : null;
 }
+function validValue(field, value) {
+  if (value === null) return !["id", "platform_code", "code", "name"].includes(field);
+  if (field === "budget_usdc") return typeof value === "string" || (typeof value === "number" && Number.isFinite(value));
+  return typeof value === "string";
+}
 function validRows(rows, fields, cap) {
   return Array.isArray(rows) && rows.length <= cap &&
-    rows.every(row => row !== null && typeof row === "object" &&
-      fields.every(field => Object.prototype.hasOwnProperty.call(row, field)));
+    rows.every(row => row !== null && typeof row === "object" && !Array.isArray(row) &&
+      fields.every(field => Object.prototype.hasOwnProperty.call(row, field) && validValue(field, row[field])));
 }
 async function load(op, table, columns, code) {
   const query = new URLSearchParams({
@@ -32,7 +37,7 @@ async function load(op, table, columns, code) {
   if (!rows.every(row => row.platform_code === code && typeof row.id === "string")) {
     throw Error("PLATFORM_MISMATCH");
   }
-  return {items: rows.slice(0, 100), truncated: rows.length > 100};
+  return {items: rows.slice(0, 100).map(row => Object.fromEntries(columns.map(column => [column, row[column]]))), truncated: rows.length > 100};
 }
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");

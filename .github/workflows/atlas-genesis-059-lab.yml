@@ -1,0 +1,29 @@
+name: Atlas Genesis 059 isolated verification
+on:
+  push:
+    branches:
+      - gx/genesis-059-atlas-lab
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-059-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  node-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout laboratory commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Runtime and syntax
+        run: |
+          node --version
+          for file in src/api/*.js src/lib/*.js scripts/*.cjs; do node --check "$file"; done
+      - name: Synthetic tests without network or inherited service environment
+        run: |
+          set -euo pipefail
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH="$PATH" HOME="$HOME" \
+            node --require ./scripts/atlas-test-network-guard.cjs --test tests/*.test.cjs
