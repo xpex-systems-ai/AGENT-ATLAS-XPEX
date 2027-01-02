@@ -150,3 +150,44 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | ugig | SITE_ICON | [Source](https://ugig.net/favicon.svg) |
 | x402 | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
 | x402 SDK | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
+
+## V8 — proposed additional site icons
+
+| Replicate | SITE_ICON | [Source](https://static.replicateassets.com/fe/bba52e70481a90133086b8f19e012435ec769914/favicon-CKiqAkf2.png) |
+| Crawl4AI | SITE_ICON | [Source](https://github.com/unclecode/crawl4ai/blob/ae5bf8403c68688cd2893b5890d32d4dda7cfb19/docs/md_v2/assets/images/logo.png) |
+
+Replicate: original favicon advertised by its own homepage; no promotional usage authorization claimed. Crawl4AI: original 32×32 project documentation icon, Apache-2.0; see the verbatim upstream license in CRAWL4AI-LICENSE.txt, section 6 limits trademark use to reasonable, customary origin identification. Human review of third-party rights is required before publication.
+
+## V9 — proposed incremental official-source review
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| Intigriti | OFFICIAL_ASSET | [Source](https://www.datocms-assets.com/85623/1780478603-intigriti-logo.zip) |
+| AP2 | OFFICIAL_ASSET | [Source](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/assets/ap2-logo.png) |
+| Hugging Face Forums | SITE_ICON | [Source](https://us1.discourse-cdn.com/hellohellohello/optimized/1X/67a2c0590affeba7880ebeb46a115d863972d8ba_2_180x180.png) |
+
+- **Intigriti**: Brand page explicitly identifies this compact icon for product UI and favicons. Original unmodified mark; only editorial reference, no permission for co-branding or sponsorship.
+- **AP2**: Upstream Apache-2.0 license; section 6 allows limited reasonable customary origin identification, not broad trademark use. See AP2-LICENSE.txt.
+- **Hugging Face Forums**: Actual apple-touch-icon declared by the official Forums homepage (Hugging Face parent icon intentionally used by forum). Official HF brand assets page https://huggingface.co/brand permits project use; no endorsement or promo claim.
+
+Human rights/editorial review required prior to publication.
+
+## V10 — verified source identities (draft)
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| BasedAgents | SITE_ICON | [Source](https://github.com/maxfain/basedagents/blob/ceba7a45113accb941d1b7018f44d298cefc9af5/packages/web/scripts/icon.svg) |
+| CodeHawks | OFFICIAL_ASSET | [Source](https://github.com/Cyfrin/brand-assets/blob/62c6e7f66f1940dab96f71f0ec7c9b09844398d6/media/logos/codehawks/color/CodeHawks%20Mark%20-%20Color.png) |
+
+- **BasedAgents**: First-party repository linked in official About page. Apache-2.0, section 6 limits trademark use to customary source identification; exact license retained. Original SVG contains no external resources; not a generic <> glyph alone, includes branded Based word label and purple bar. No wider promotional license asserted.
+- **CodeHawks**: Official Cyfrin brand kit explicitly says CodeHawks mark can be used independently of wordmark; original color, proportions and spacing preserved. No claim of blanket marketing license or co-branding permission.
+
+Human rights/editorial review required before publication.
+
+## V11 — proposed verified source identity
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| BaseBounty | OFFICIAL_ASSET | [Source](https://github.com/Sofiia7/ARC/blob/377ef4e3e54bca8a276eb135ef52d4e15e066134/marketing_new/brand/basebounty-logo-256.png) |
+
+Official project guide links to source repository Sofiia7/ARC, MIT license retained. Explicit marketing_new/brand asset filename and distinct yellow B visual identity; no generic default Vercel favicon. Source identity only, no broader trademark or sponsorship permission. Human editorial review required before publication.
