@@ -1,0 +1,48 @@
+{
+  "n8n_version": "2.50.24",
+  "runtime": "local isolated",
+  "execution_status": "success",
+  "workflow_received": 6,
+  "requests": 2,
+  "summary": {
+    "workflow": "XPeX Data Quality Gate",
+    "checks": [
+      {
+        "kind": "json",
+        "httpStatus": 200,
+        "completed": true,
+        "qualityPass": true,
+        "errorCount": 0,
+        "outcome": "pass"
+      },
+      {
+        "kind": "csv",
+        "httpStatus": 200,
+        "completed": true,
+        "qualityPass": false,
+        "counts": {
+          "unevenRows": 1,
+          "duplicateHeaders": 1,
+          "duplicateRows": 1,
+          "blankRows": 0,
+          "emptyCells": 1,
+          "blankHeaders": 0
+        },
+        "outcome": "needs_review"
+      }
+    ],
+    "allChecksCompleted": true,
+    "qualityPass": false
+  },
+  "notes": "Local clone substitutes only transport with loopback private motor and synthetic authorization; public template contains verified RapidAPI host and requires customer credential. No live RapidAPI call in this n8n runtime test.",
+  "annotation_revision": {
+    "nodes_imported": 9,
+    "executable_nodes_unchanged": 5,
+    "sticky_notes": 4,
+    "local_import": "success",
+    "local_tests": 24,
+    "creator_submission_id": 27419,
+    "review_status": "human review pending",
+    "submitted_at": "2027-01-02"
+  }
+}
