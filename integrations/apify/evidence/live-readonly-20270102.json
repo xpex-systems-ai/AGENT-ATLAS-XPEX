@@ -1,0 +1,24 @@
+{
+  "mission": "ATLAS CONNECT GENESIS 001",
+  "source_mode": "live_read_only",
+  "observed_at": "2027-01-02T04:51:57.512781+00:00",
+  "request": {
+    "method": "GET",
+    "endpoint": "https://api.apify.com/v2/store",
+    "query": {"limit": 3, "username": "apify", "responseFormat": "agent"},
+    "authentication": "none",
+    "platform_attribution": "agent-atlas"
+  },
+  "http_status": 200,
+  "raw_response_sha256": "33ff96c84302b824df90a762ab9a8aeaa4a94798e6cc7d1d0c95eb160470dfdf",
+  "returned_total_for_filter": 121,
+  "returned_count": 3,
+  "normalized_public_items": [
+    {"id": "shu8hvrXbJbY3Eb9W", "username": "apify", "name": "instagram-scraper", "title": "Instagram Scraper", "store_url": "https://apify.com/apify/instagram-scraper"},
+    {"id": "nFJndFXA5zjCTuudP", "username": "apify", "name": "google-search-scraper", "title": "Google Search Results Scraper", "store_url": "https://apify.com/apify/google-search-scraper"},
+    {"id": "2APbAvDfNDOWXbkWf", "username": "apify", "name": "e-commerce-scraping-tool", "title": "E-commerce Scraping Tool", "store_url": "https://apify.com/apify/e-commerce-scraping-tool"}
+  ],
+  "actors_executed": 0,
+  "billing_action": "NONE",
+  "scope": "Public catalog metadata only; output is normalized observation, not a copy of the raw response, a pricing claim or an official partner approval."
+}
