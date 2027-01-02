@@ -2,13 +2,13 @@
 
 ## Release snapshot
 
-This branch preserves the exact static website delivered to production as Agent Atlas Enterprise V6 on 2027-01-02. The newer V7 brand audit is a separate work-in-progress and is intentionally not represented as the current live release.
+This branch preserves the V7 Brand Intelligence release candidate, extending the verified Enterprise V6 baseline with 23 additional sourced visual identities. Publication is confirmed separately in Vercel.
 
 - Public portal: https://agent-atlas-kappa.vercel.app/
 - Partner Hub: https://agent-atlas-kappa.vercel.app/partners.html
 - 168 unique editorial entries, 12 departments and 168 original graphical covers.
-- 17 official brand files, 97 provisional site icons, 54 pending marks (including one requiring authorization).
-- 289 static files; exact byte-wise SHA-256 manifest in [release-manifest.json](release-manifest.json).
+- 25 official brand files, 112 provisional site or parent-project icons, 31 pending marks (including one requiring authorization).
+- 309 static files; exact byte-wise SHA-256 manifest in [release-manifest.json](release-manifest.json).
 
 ## Local reproduction
 
