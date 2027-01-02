@@ -1,0 +1,178 @@
+{
+  "name": "XPeX Data Quality Gate | JSON & CSV",
+  "nodes": [
+    {
+      "id": "0ffb7a3d-a070-57a2-acbc-86c3b3dbb258",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "611511d7-23e5-5734-acc5-a2b5a6f8c06c",
+      "name": "Synthetic examples",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Replace these two synthetic examples with your own upstream input when ready.\nreturn [\n  { json: { kind: 'json', payloadJson: '{\"id\":1,\"status\":\"ready\"}', schema: {type:'object',required:['id','status'],properties:{id:{type:'number'}}} } },\n  { json: { kind: 'csv', csv: 'id,name,name\\n1,A,A\\n1,A,A\\n2,,B\\n3,C', delimiter: ',', hasHeader: true } }\n];"
+      }
+    },
+    {
+      "id": "09ea651b-3d4a-5ff6-9276-b379e87b1732",
+      "name": "Prepare bounded requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length < 1 || items.length > 2) throw Error('Submit one or two records per manual run.');\nconst host = 'xpex-data-quality-api.p.rapidapi.com';\nfunction bytes(s) {\n  let n=0;\n  for(const ch of s){const p=ch.codePointAt(0);n+=p<=127?1:p<=2047?2:p<=65535?3:4;}\n  return n;\n}\nreturn items.map(({json:v},index)=>{\n  if (!v || typeof v !== 'object') throw Error('Invalid input item.');\n  let path,body;\n  if (v.kind === 'json') {\n    if (typeof v.payloadJson !== 'string' || bytes(v.payloadJson)>65536) throw Error('JSON must be text up to 64 KiB.');\n    body={payloadJson:v.payloadJson};\n    if(v.schema!==undefined){\n      if(!v.schema || typeof v.schema!=='object' || Array.isArray(v.schema)) throw Error('Schema must be an object.');\n      if(bytes(JSON.stringify(v.schema))>8192)throw Error('Schema limit is 8 KiB.');\n      body.schema=v.schema;\n    }\n    path='/v1/json/validate';\n  } else if (v.kind === 'csv') {\n    if (typeof v.csv !== 'string' || bytes(v.csv)>65536) throw Error('CSV must be text up to 64 KiB.');\n    if(v.delimiter!==undefined&&! [',',';','\\t','|'].includes(v.delimiter))throw Error('Unsupported CSV delimiter.');\n    if(v.hasHeader!==undefined&&typeof v.hasHeader!=='boolean')throw Error('hasHeader must be boolean.');\n    body={csv:v.csv,delimiter:v.delimiter??',',hasHeader:v.hasHeader??true};\n    path='/v1/csv/audit';\n  } else throw Error('Choose kind json or csv.');\n  if(bytes(JSON.stringify(body))>131072) throw Error('Encoded request body exceeds 128 KiB.');\n  return {json:{kind:v.kind, endpoint:'https://'+host+path, body},pairedItem:{item:index}};\n});"
+      }
+    },
+    {
+      "id": "31ab4902-cd14-55e5-bc2c-ce609dfc3465",
+      "name": "XPeX Data Quality API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.endpoint }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "xpex-data-quality-api.p.rapidapi.com"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "id": "752bbfac-28ec-5c55-9053-047caadfec5f",
+      "name": "Summarize quality gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const input = $input.all();\nconst prepared = $('Prepare bounded requests').all();\nif(input.length!==prepared.length)throw Error('Unexpected result count.');\nconst checks=input.map(({json:r},i)=>{\n  const kind=prepared[i].json.kind;\n  const status=Number(r.statusCode);\n  const body=r.body;\n  const out={kind,httpStatus:Number.isInteger(status)?status:null,completed:false,qualityPass:false};\n  if(status!==200||!body||typeof body!=='object'){out.outcome='transport_or_service_error';return out;}\n  if(kind==='json'&&typeof body.valid==='boolean'&&body.engine==='xpex-json-validate-worker-lab'){\n    out.completed=true;out.qualityPass=body.valid;\n    out.errorCount=Number.isInteger(body.errorCount)&&body.errorCount>=0?body.errorCount:null;\n  } else if(kind==='csv'&&body.completed===true&&typeof body.qualityPass==='boolean'&&body.engine==='xpex-csv-audit'){\n    out.completed=true;out.qualityPass=body.qualityPass;\n    const keys=['unevenRows','duplicateHeaders','duplicateRows','blankRows','emptyCells','blankHeaders'];\n    out.counts={};\n    for(const k of keys)out.counts[k]=Number.isInteger(body.counts?.[k])&&body.counts[k]>=0?body.counts[k]:null;\n  } else {out.outcome='invalid_or_incomplete_service_response';return out;}\n  out.outcome=out.qualityPass?'pass':'needs_review';\n  return out;\n});\nreturn [{json:{workflow:'XPeX Data Quality Gate',checks,allChecksCompleted:checks.every(x=>x.completed),qualityPass:checks.every(x=>x.completed&&x.qualityPass)}}];"
+      }
+    },
+    {
+      "id": "87917c8e-a307-5f34-9252-d662a69739b3",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "parameters": {
+        "content": "## XPeX Data Quality Gate \u00b7 v1\nManual test only. The examples intentionally contain a clean JSON record and a CSV with four defects.\n\n**Before running:** create an HTTP Header Auth credential (Name: X-RapidAPI-Key; Value: your own key), select it in the HTTP Request node. Read the [API plans](https://rapidapi.com/jrsmidia8602/api/xpex-data-quality-api/pricing). Each run sends up to two requests.\n\nUse only data you may share. The API returns structural diagnostics, not raw source values. n8n and the gateway may retain execution metadata. No automatic trigger or retry is included.",
+        "height": 260,
+        "width": 1050
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Synthetic examples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic examples": {
+      "main": [
+        [
+          {
+            "node": "Prepare bounded requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare bounded requests": {
+      "main": [
+        [
+          {
+            "node": "XPeX Data Quality API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "XPeX Data Quality API": {
+      "main": [
+        [
+          {
+            "node": "Summarize quality gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {},
+  "versionId": "e2da8a4d-4581-51d1-826e-bbbc51f27ebc",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
