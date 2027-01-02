@@ -171,3 +171,15 @@ Replicate: original favicon advertised by its own homepage; no promotional usage
 - **Hugging Face Forums**: Actual apple-touch-icon declared by the official Forums homepage (Hugging Face parent icon intentionally used by forum). Official HF brand assets page https://huggingface.co/brand permits project use; no endorsement or promo claim.
 
 Human rights/editorial review required prior to publication.
+
+## V10 — verified source identities (draft)
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| BasedAgents | SITE_ICON | [Source](https://github.com/maxfain/basedagents/blob/ceba7a45113accb941d1b7018f44d298cefc9af5/packages/web/scripts/icon.svg) |
+| CodeHawks | OFFICIAL_ASSET | [Source](https://github.com/Cyfrin/brand-assets/blob/62c6e7f66f1940dab96f71f0ec7c9b09844398d6/media/logos/codehawks/color/CodeHawks%20Mark%20-%20Color.png) |
+
+- **BasedAgents**: First-party repository linked in official About page. Apache-2.0, section 6 limits trademark use to customary source identification; exact license retained. Original SVG contains no external resources; not a generic <> glyph alone, includes branded Based word label and purple bar. No wider promotional license asserted.
+- **CodeHawks**: Official Cyfrin brand kit explicitly says CodeHawks mark can be used independently of wordmark; original color, proportions and spacing preserved. No claim of blanket marketing license or co-branding permission.
+
+Human rights/editorial review required before publication.
