@@ -1,0 +1,10 @@
+{
+  "data": {
+    "total": 2,
+    "count": 2,
+    "items": [
+      {"id": "SyntheticActor001", "name": "demo-json-validation", "username": "synthetic-fixture", "title": "Synthetic JSON validation example", "description": "Not a real listing."},
+      {"id": "SyntheticActor002", "name": "demo-agent-test", "username": "synthetic-fixture", "title": "Synthetic testing example", "description": "Not a real listing."}
+    ]
+  }
+}
