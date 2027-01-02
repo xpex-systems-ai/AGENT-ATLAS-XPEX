@@ -157,3 +157,17 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Crawl4AI | SITE_ICON | [Source](https://github.com/unclecode/crawl4ai/blob/ae5bf8403c68688cd2893b5890d32d4dda7cfb19/docs/md_v2/assets/images/logo.png) |
 
 Replicate: original favicon advertised by its own homepage; no promotional usage authorization claimed. Crawl4AI: original 32×32 project documentation icon, Apache-2.0; see the verbatim upstream license in CRAWL4AI-LICENSE.txt, section 6 limits trademark use to reasonable, customary origin identification. Human review of third-party rights is required before publication.
+
+## V9 — proposed incremental official-source review
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| Intigriti | OFFICIAL_ASSET | [Source](https://www.datocms-assets.com/85623/1780478603-intigriti-logo.zip) |
+| AP2 | OFFICIAL_ASSET | [Source](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/assets/ap2-logo.png) |
+| Hugging Face Forums | SITE_ICON | [Source](https://us1.discourse-cdn.com/hellohellohello/optimized/1X/67a2c0590affeba7880ebeb46a115d863972d8ba_2_180x180.png) |
+
+- **Intigriti**: Brand page explicitly identifies this compact icon for product UI and favicons. Original unmodified mark; only editorial reference, no permission for co-branding or sponsorship.
+- **AP2**: Upstream Apache-2.0 license; section 6 allows limited reasonable customary origin identification, not broad trademark use. See AP2-LICENSE.txt.
+- **Hugging Face Forums**: Actual apple-touch-icon declared by the official Forums homepage (Hugging Face parent icon intentionally used by forum). Official HF brand assets page https://huggingface.co/brand permits project use; no endorsement or promo claim.
+
+Human rights/editorial review required prior to publication.
