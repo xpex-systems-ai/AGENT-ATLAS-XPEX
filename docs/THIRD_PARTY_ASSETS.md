@@ -183,3 +183,11 @@ Human rights/editorial review required prior to publication.
 - **CodeHawks**: Official Cyfrin brand kit explicitly says CodeHawks mark can be used independently of wordmark; original color, proportions and spacing preserved. No claim of blanket marketing license or co-branding permission.
 
 Human rights/editorial review required before publication.
+
+## V11 — proposed verified source identity
+
+| Platform | Classification | Source |
+| --- | --- | --- |
+| BaseBounty | OFFICIAL_ASSET | [Source](https://github.com/Sofiia7/ARC/blob/377ef4e3e54bca8a276eb135ef52d4e15e066134/marketing_new/brand/basebounty-logo-256.png) |
+
+Official project guide links to source repository Sofiia7/ARC, MIT license retained. Explicit marketing_new/brand asset filename and distinct yellow B visual identity; no generic default Vercel favicon. Source identity only, no broader trademark or sponsorship permission. Human editorial review required before publication.
