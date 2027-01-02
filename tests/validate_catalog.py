@@ -64,8 +64,9 @@ class AtlasRelease(unittest.TestCase):
 
     def test_brand_states_and_assets(self):
         counts = Counter(v["status"] for v in self.brands.values())
-        self.assertEqual(counts, {"OFFICIAL_ASSET":17, "SITE_ICON":97, "PENDING":53, "PERMISSION_REQUIRED":1})
-        self.assertEqual(sum(bool(v.get("asset")) for v in self.brands.values()), 114)
+        manifest = json.loads((ROOT / "docs" / "release-manifest.json").read_text())
+        self.assertEqual(counts, manifest["brand_counts"])
+        self.assertEqual(sum(bool(v.get("asset")) for v in self.brands.values()), manifest["visual_assets"])
         for name, brand in self.brands.items():
             if brand.get("asset"):
                 self.assertTrue(relative_asset(brand["asset"]).is_file(), name)

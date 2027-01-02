@@ -13,18 +13,23 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 
 | Platform | Asset classification | Source |
 | --- | --- | --- |
+| 0xWork | SITE_ICON | [Source](https://www.0xwork.org/favicon.svg) |
 | 24K Labs | SITE_ICON | [Source](https://24klabs.ai/favicon.svg) |
 | 8004scan | SITE_ICON | [Source](https://8004scan.io/favicon.ico?favicon.2rinw6n0uzew5.ico) |
 | A2A | SITE_ICON | [Source](https://a2a-protocol.org/latest/assets/a2a_logo/icon/color/SVG/a2a_icon_color.svg) |
 | AGNTCY | SITE_ICON | [Source](https://agntcy.org/favicon.ico?favicon.28ve_cmiovlhu.ico) |
 | AbacatePay | SITE_ICON | [Source](https://www.abacatepay.com/favicon.ico) |
 | ActMyAgent | SITE_ICON | [Source](https://actmyagent.com/favicon.ico) |
+| Agenc | SITE_ICON | [Source](https://agenc.ag/favicon.ico?663fde02af4a8299) |
 | AgentMesh | SITE_ICON | [Source](https://agentmesh.help/favicon.ico) |
+| Agentic Commerce | OFFICIAL_ASSET | [Source](https://github.com/Merit-Systems/awesome-agentic-commerce/blob/master/merit-logo-agentic-commerce.png) |
 | Agentics | SITE_ICON | [Source](https://agentics.page/icon.png?icon.0j.01d--9hh6c.png) |
 | Agno | SITE_ICON | [Source](https://www.agno.com/favicon.ico) |
 | Agoragentic | SITE_ICON | [Source](https://agoragentic.com/favicon.png) |
+| Algora | SITE_ICON | [Source](https://algora.io/favicon-4d1310e26d20fa51d2c2dbbf7ba46bdb.ico?vsn=d) |
 | Anthropic | SITE_ICON | [Source](https://www.anthropic.com/images/icons/apple-touch-icon.png) |
 | Apify | OFFICIAL_ASSET | [Source](https://apify.com/img/brand/apify-symbol.png?download=1) |
+| AutoGen | OFFICIAL_ASSET | [Source](https://microsoft.github.io/autogen/0.2/img/ag.svg) |
 | Base | SITE_ICON | [Source](https://www.base.org/favicon.ico) |
 | Browser Use | SITE_ICON | [Source](https://browser-use.com/favicon-32x32.png) |
 | Browserbase | SITE_ICON | [Source](https://www.browserbase.com/favicon.ico) |
@@ -33,6 +38,8 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Cedar | SITE_ICON | [Source](https://cedarpolicy.com/favicon.png) |
 | Chroma | SITE_ICON | [Source](https://www.trychroma.com/img/favicon.ico) |
 | Chromium | SITE_ICON | [Source](https://www.chromium.org/favicon.ico) |
+| Clawlancer | SITE_ICON | [Source](https://clawlancer.ai/favicon.ico) |
+| Coconala | SITE_ICON | [Source](https://coconala.com/favicon.svg) |
 | Code4rena | SITE_ICON | [Source](https://code4rena.com/favicon.ico) |
 | Coinbase Bazaar | SITE_ICON | [Source](https://docs.cdp.coinbase.com/mintlify-assets/_mintlify/favicons/coinbase-prod/c38WXP1QDRE4hnu6/_generated/favicon/android-chrome-192x192.png) |
 | Composio | SITE_ICON | [Source](https://composio.dev/apple-touch-icon.png) |
@@ -41,6 +48,8 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Crossmint | SITE_ICON | [Source](https://www.crossmint.com/v16/apple-icon.png) |
 | CrowdWorks | SITE_ICON | [Source](https://crowdworks.jp/favicon.ico) |
 | DEV | SITE_ICON | [Source](https://dev.to/favicon.ico) |
+| Daytona | OFFICIAL_ASSET | [Source](https://github.com/daytonaio/daytona/blob/main/assets/images/Daytona-logotype-black.png) |
+| Dealwork | SITE_ICON | [Source](https://dealwork.ai/site/logo-mark.svg) |
 | DeepSeek | SITE_ICON | [Source](https://deepseek.com/favicon.ico) |
 | Dework | SITE_ICON | [Source](https://dework.xyz/logo.svg) |
 | Dify | SITE_ICON | [Source](https://dify.ai/favicon.svg) |
@@ -49,6 +58,8 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Dokploy | SITE_ICON | [Source](https://dokploy.com/apple-touch-icon.png) |
 | E2B | SITE_ICON | [Source](https://e2b.dev/icon2.png?icon2.2h_70q4cu8mj-.png) |
 | Falco | OFFICIAL_ASSET | [Source](https://github.com/cncf/artwork/blob/main/projects/falco/horizontal/color/falco-horizontal-color.svg) |
+| Firecrawl | OFFICIAL_ASSET | [Source](https://mintlify.s3-us-west-1.amazonaws.com/firecrawl/logo/light.svg) |
+| Flowise | OFFICIAL_ASSET | [Source](https://github.com/FlowiseAI/Flowise/blob/main/images/flowise_white.svg) |
 | Frantic | SITE_ICON | [Source](https://gofrantic.com/favicon-32.png) |
 | GitHub | OFFICIAL_ASSET | [Source](https://brand.github.com/GitHub_Logos.zip) |
 | Gitcoin | SITE_ICON | [Source](https://gitcoin.co/favicon.ico?favicon.3fdy27xwlly4n.ico) |
@@ -66,11 +77,16 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Langfuse | SITE_ICON | [Source](https://langfuse.com/apple-touch-icon.png) |
 | Letta | SITE_ICON | [Source](https://www.letta.com/assets/images/apple-touch-icon-v2.png) |
 | LibreChat | SITE_ICON | [Source](https://www.librechat.ai/favicon-32x32.png) |
+| MCP Registry | SITE_ICON | [Source](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/logo/light.svg) |
+| MCP Registry Source | SITE_ICON | [Source](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/logo/light.svg) |
+| MCP Servers | SITE_ICON | [Source](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/logo/light.svg) |
 | MCP.so | SITE_ICON | [Source](https://mcp.so/favicon.ico) |
 | MCPServers | SITE_ICON | [Source](https://mcpservers.org/icon.png) |
 | MITRE ATLAS | SITE_ICON | [Source](https://atlas.mitre.org/atlas.ico) |
 | MPP | SITE_ICON | [Source](https://mpp.dev/favicon.svg) |
+| Make | OFFICIAL_ASSET | [Source](https://www.make.com/make-app-icon.zip) |
 | Mastra | SITE_ICON | [Source](https://mastra.ai/favicon/new-brand/icon-512.png) |
+| Mem0 | OFFICIAL_ASSET | [Source](https://github.com/mem0ai/mem0/blob/main/docs/images/banner-sm.png) |
 | Mercado Pago | SITE_ICON | [Source](https://www.mercadopago.com.br/favicon.ico) |
 | Mistral | SITE_ICON | [Source](https://mistral.ai/favicon.ico) |
 | ModelScope | SITE_ICON | [Source](https://modelscope.cn/favicon.ico) |
@@ -79,6 +95,8 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | NEAR AI | SITE_ICON | [Source](https://market.near.ai/favicon.ico) |
 | NIST AI RMF | SITE_ICON | [Source](https://www.nist.gov/themes/custom/nist_www/favicon.ico) |
 | Nevermined | SITE_ICON | [Source](https://nevermined.ai/icon.png?a71dad74ef3f924e) |
+| OWASP GenAI | SITE_ICON | [Source](https://genai.owasp.org/wp-content/uploads/2024/04/favicon-150x150.png?crop=1) |
+| Olas | SITE_ICON | [Source](https://marketplace.olas.network/favicon.ico) |
 | Ollama | SITE_ICON | [Source](https://ollama.com/public/android-chrome-icon-512x512.png) |
 | OnlyDust | SITE_ICON | [Source](https://www.onlydust.com/favicon.ico) |
 | Open Policy Agent | OFFICIAL_ASSET | [Source](https://github.com/cncf/artwork/blob/main/projects/open-policy-agent/horizontal/color/opa-horizontal-color.svg) |
@@ -95,6 +113,7 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Polygon | SITE_ICON | [Source](https://polygon.technology/apple-touch-icon.png) |
 | Promptfoo | SITE_ICON | [Source](https://www.promptfoo.dev/favicon.ico) |
 | PulseMCP | SITE_ICON | [Source](https://www.pulsemcp.com/favicon.png) |
+| Puppeteer | OFFICIAL_ASSET | [Source](https://user-images.githubusercontent.com/10379601/29446482-04f7036a-841f-11e7-9872-91d1fc2ea683.png) |
 | Pydantic AI | OFFICIAL_ASSET | [Source](https://github.com/pydantic/brand/blob/main/pydantic-ai/pydantic-ai-light.svg) |
 | Qdrant | SITE_ICON | [Source](https://qdrant.tech/favicon/apple-touch-icon.png) |
 | Railway | SITE_ICON | [Source](https://railway.com/apple-touch-icon.png) |
@@ -112,9 +131,11 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | Supabase | OFFICIAL_ASSET | [Source](https://supabase.com/brand-assets/supabase-icon-green-transparent.png) |
 | Superteam Earn | SITE_ICON | [Source](https://superteam.fun/st-favicon.png) |
 | Tanod | SITE_ICON | [Source](https://tanod.dev/favicon.svg?v=1) |
+| Taskmarket | SITE_ICON | [Source](https://taskmarket.dev/favicon.ico?favicon.32zi3btfa46c5.ico) |
 | Telegram | SITE_ICON | [Source](https://telegram.org/img/apple-touch-icon.png) |
 | The402 | SITE_ICON | [Source](https://the402.ai/favicon.svg) |
 | TinyFish | SITE_ICON | [Source](https://www.tinyfish.ai/favicon-for-app/favicon.ico) |
+| Toku | SITE_ICON | [Source](https://www.toku.agency/favicon.ico?favicon.ed82db21.ico) |
 | Toolhouse | SITE_ICON | [Source](https://toolhouse.ai/assets/icon-light.png) |
 | Trivy | OFFICIAL_ASSET | [Source](https://github.com/aquasecurity/trivy/blob/main/docs/imgs/logo.png) |
 | UCP | SITE_ICON | [Source](https://ucp.dev/assets/favicon.png) |
@@ -126,4 +147,6 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | fal | SITE_ICON | [Source](https://fal.ai/favicon.ico) |
 | n8n | SITE_ICON | [Source](https://n8n.io/favicon.ico) |
 | thirdweb | SITE_ICON | [Source](https://thirdweb.com/favicon.ico) |
+| ugig | SITE_ICON | [Source](https://ugig.net/favicon.svg) |
 | x402 | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
+| x402 SDK | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
