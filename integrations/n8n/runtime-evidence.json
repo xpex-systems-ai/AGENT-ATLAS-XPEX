@@ -34,5 +34,15 @@
     "allChecksCompleted": true,
     "qualityPass": false
   },
-  "notes": "Local clone substitutes only transport with loopback private motor and synthetic authorization; public template contains verified RapidAPI host and requires customer credential. No live RapidAPI call in this n8n runtime test."
+  "notes": "Local clone substitutes only transport with loopback private motor and synthetic authorization; public template contains verified RapidAPI host and requires customer credential. No live RapidAPI call in this n8n runtime test.",
+  "annotation_revision": {
+    "nodes_imported": 9,
+    "executable_nodes_unchanged": 5,
+    "sticky_notes": 4,
+    "local_import": "success",
+    "local_tests": 24,
+    "creator_submission_id": 27419,
+    "review_status": "human review pending",
+    "submitted_at": "2027-01-02"
+  }
 }
