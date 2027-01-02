@@ -12,4 +12,4 @@
 
 **Validation:** imported into n8n 2.50.24; local isolated runtime execution passed; both calls returned HTTP 200 and expected diagnostics. Public marketplace integration was independently tested.
 
-**Status:** prepared for review. Creator account and actual template submission not confirmed; do not claim official n8n endorsement/verification.
+**Status:** Creator Portal xpexsystem, template #27419. AI feedback addressed with four explicit sticky notes and revised description. Human review submission confirmed 2027-01-02; pending, not published or verified. Do not claim official n8n endorsement.
