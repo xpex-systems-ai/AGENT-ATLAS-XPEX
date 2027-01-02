@@ -31,7 +31,7 @@ test('safe inactive template with manual trigger and supported nodes',()=>{
  assert.equal(w.settings.saveDataSuccessExecution,'none');
 });
 test('valid node graph and expected four execution edges',()=>{
- const names=new Set(w.nodes.map(n=>n.name));assert.equal(names.size,6);
+ const names=new Set(w.nodes.map(n=>n.name));assert.equal(names.size,9);assert.equal(w.nodes.filter(n=>n.type.endsWith("stickyNote")).length,4);
  assert.equal(Object.keys(w.connections).length,4);
  for(const [name,x] of Object.entries(w.connections)){assert.ok(names.has(name));for(const edge of x.main.flat())assert.ok(names.has(edge.node));}
 });
