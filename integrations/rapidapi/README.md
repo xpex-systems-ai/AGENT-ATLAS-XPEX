@@ -2,7 +2,7 @@
 
 A private integration candidate connecting XPeX Data Quality API to the RapidAPI marketplace. The two routes are JSON validation (syntax and limited schema subset) and CSV structural auditing.
 
-**Evidence, 2027-01-02:** the OpenAPI import was confirmed by the provider, and the two POST routes appeared in Studio. The origin Worker was deployed on Cloudflare's Free plan; its official HTTP test returned 200 for health and 503 for both POST routes with the gateway secret unconfigured. Eleven origin unit tests passed. Public marketplace access, gateway-authenticated execution, pricing and independent customers are not confirmed. No code or credentials for the private backend are included.
+**Evidence, 2027-01-02:** the OpenAPI import was confirmed by the provider, and the two POST routes appeared in Studio. The origin Worker was deployed on Cloudflare's Free plan; health returned 200, both unauthenticated POST routes returned 401 after encrypted provider proxy secret was configured. Eleven origin unit tests passed. In the authenticated provider-owned BASIC playground on RapidAPI, JSON validation returned HTTP 200, valid=true and errorCount=0; CSV audit returned HTTP 200, completed=true, qualityPass=true, 2 data rows and zero structural defects (synthetic examples). Public marketplace access, pricing and independent customers remain unconfirmed. No code or credentials for the private backend are included.
 
 ## Reproduction
 
@@ -10,7 +10,6 @@ From this directory run `python -m unittest -v` (synthetic tests; no network) an
 
 ## Remaining gates
 
-- Confirm base URL saved and origin restriction via the official provider proxy secret.
-- Validate both successful calls through RapidAPI and unauthorized direct calls.
+- Base URL and origin restriction confirmed; both positive synthetic calls through RapidAPI passed. Extend real negative-case coverage before commercial release.
 - Confirm marketplace plans and eligibility before public listing.
 - Track actual independent usage, not test invocations.
