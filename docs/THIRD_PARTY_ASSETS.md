@@ -150,3 +150,10 @@ Sources are references, not a claim of integration, sponsorship or endorsement. 
 | ugig | SITE_ICON | [Source](https://ugig.net/favicon.svg) |
 | x402 | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
 | x402 SDK | SITE_ICON | [Source](https://x402.org/wp-content/uploads/sites/10/2026/06/favicon.png) |
+
+## V8 — proposed additional site icons
+
+| Replicate | SITE_ICON | [Source](https://static.replicateassets.com/fe/bba52e70481a90133086b8f19e012435ec769914/favicon-CKiqAkf2.png) |
+| Crawl4AI | SITE_ICON | [Source](https://github.com/unclecode/crawl4ai/blob/ae5bf8403c68688cd2893b5890d32d4dda7cfb19/docs/md_v2/assets/images/logo.png) |
+
+Replicate: original favicon advertised by its own homepage; no promotional usage authorization claimed. Crawl4AI: original 32×32 project documentation icon, Apache-2.0; see the verbatim upstream license in CRAWL4AI-LICENSE.txt, section 6 limits trademark use to reasonable, customary origin identification. Human review of third-party rights is required before publication.
