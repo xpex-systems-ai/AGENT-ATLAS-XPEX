@@ -107,11 +107,11 @@
       "typeVersion": 1,
       "position": [
         0,
-        -320
+        -560
       ],
       "parameters": {
-        "content": "## XPeX Data Quality Gate \u00b7 v1\nManual test only. The examples intentionally contain a clean JSON record and a CSV with four defects.\n\n**Before running:** create an HTTP Header Auth credential (Name: X-RapidAPI-Key; Value: your own key), select it in the HTTP Request node. Read the [API plans](https://rapidapi.com/jrsmidia8602/api/xpex-data-quality-api/pricing). Each run sends up to two requests.\n\nUse only data you may share. The API returns structural diagnostics, not raw source values. n8n and the gateway may retain execution metadata. No automatic trigger or retry is included.",
-        "height": 260,
+        "content": "## XPeX Data Quality Gate \u00b7 v1\n\nThis manual workflow helps data engineers check JSON records and CSV exports before forwarding data to an automation, database, or agent. The included examples deliberately contain valid JSON and CSV data with four defects.\n\n### Setup\nSubscribe to the [Data Quality API](https://rapidapi.com/jrsmidia8602/api/xpex-data-quality-api/pricing) using your own account. Create an HTTP Header Auth credential with Name X-RapidAPI-Key and Value your own key. Select it in the XPeX Data Quality API node. The free plan has a monthly request limit; each manual run sends at most two calls.\n\n### Run and interpret\nRun the workflow manually, then open Summarize quality gate. Both checks should complete, the JSON should pass, and the CSV should report duplicate rows, repeated headers, an empty cell, and an uneven row. A false qualityPass means review is needed, even when the HTTP request succeeds. A transport error is not a successful audit.\n\n### Adapt safely\nReplace the synthetic records in the examples node with one or two approved input records. Use JSON text and an optional schema, or CSV text with a supported delimiter. Respect the 64 KiB input limit. Send only information you are authorized to share. The summary returns counts rather than source values; external providers may retain execution metadata. No automatic trigger or retry is included.",
+        "height": 500,
         "width": 1050
       }
     }
