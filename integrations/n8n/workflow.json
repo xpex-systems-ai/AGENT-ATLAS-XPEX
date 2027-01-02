@@ -114,6 +114,54 @@
         "height": 500,
         "width": 1050
       }
+    },
+    {
+      "id": "00fab1d0-f0aa-5f2f-af45-38c66abfd410",
+      "name": "Input notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "content": "## 1 \u00b7 Prepare approved inputs\nThe manual trigger starts the sample batch. The Code node produces two fictional records: a valid JSON object with an optional schema and a CSV containing four intentional defects. Replace the sample data only after confirming permission; use one or two records per run.",
+        "height": 240,
+        "width": 390,
+        "color": 4
+      }
+    },
+    {
+      "id": "7cc374d5-b14f-5bb2-8485-6d598797d5de",
+      "name": "Transport notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        430,
+        180
+      ],
+      "parameters": {
+        "content": "## 2 \u00b7 Bound and send the API requests\nThe preparation node selects a fixed XPeX RapidAPI route and validates payload sizes. JSON text and CSV text are limited to 64 KiB per input, optional schema to 8 KiB, and encoded request bodies to 128 KiB. The HTTP node uses your own Header Auth credential, a 15-second timeout, no redirect and no retry. Each run consumes up to two requests; provider limits apply.",
+        "height": 280,
+        "width": 480,
+        "color": 4
+      }
+    },
+    {
+      "id": "68036b66-e95c-5e86-b2d5-436edb35a256",
+      "name": "Results notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        950,
+        180
+      ],
+      "parameters": {
+        "content": "## 3 \u00b7 Inspect the quality gate\nOpen the final summary. JSON should pass with zero errors; the CSV should be flagged for duplicate rows, duplicate headers, an empty cell and uneven columns. A completed request is not a quality pass. Authentication, transport and malformed service responses are classified separately. No data is written downstream automatically.",
+        "height": 260,
+        "width": 380,
+        "color": 4
+      }
     }
   ],
   "connections": {
