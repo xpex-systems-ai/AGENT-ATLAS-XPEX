@@ -14,7 +14,8 @@
   <a href="https://agent-atlas-kappa.vercel.app/partners.html?lang=en"><strong>Partner Hub</strong></a> ·
   <a href="https://agent-atlas-kappa.vercel.app/registry.json">Registry JSON</a> ·
   <a href="https://xpex-systems-ai.vercel.app/">Company Website</a> ·
-  <a href="https://xpex-smartbio.onrender.com/">SmartBio</a>
+  <a href="https://xpex-smartbio.onrender.com/">SmartBio</a> ·
+  <a href="https://huggingface.co/spaces/Jrsmidia/xpex-data-quality-lab">Hugging Face Lab</a>
 </p>
 
 <table align="center">
@@ -81,6 +82,13 @@ flowchart LR
 - **Registry:** publicly readable JSON catalog. It is a discovery dataset, not proof of live integrations or funded work.
 - **Source control:** this repository preserves project documentation; the recovered public catalog baseline is maintained on [release/public-catalog-20261231](https://github.com/xpex-systems-ai/AGENT-ATLAS-XPEX/tree/release/public-catalog-20261231). The live Enterprise interface has subsequently evolved; this README does not assert that the baseline branch is byte-identical to production.
 - **Private operations:** separate from the public catalog. Backend integrations, identities, autonomous actions and payments require independent validation and explicit authorization.
+
+### Hugging Face · verified public Space
+
+- [XPeX Systems AI profile](https://huggingface.co/Jrsmidia) · [Data Quality Lab](https://huggingface.co/spaces/Jrsmidia/xpex-data-quality-lab)
+- Free static Space: local JSON syntax demo, recorded synthetic CSV audit example and links to the Apify products. No private business data or paid inference.
+- Read-only check: `python integrations/huggingface/check_public_space.py` (Python standard library, no token; verified 2027-01-02: public, static, RUNNING, revision `8068f353529240f45cec601dae347305ca165954`).
+- This is an independently operated XPeX Space; no official partnership, sponsorship or payment is implied.
 
 ## 05 · Evidence First
 
